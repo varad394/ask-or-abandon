@@ -1,0 +1,10 @@
+# web
+
+The Next.js app for Ask or Abandon. See the [root README](../README.md) for setup and [docs/PROGRESS.md](../docs/PROGRESS.md) for status.
+
+```bash
+npm install
+cp .env.example .env.local   # fill in keys
+npm run dev                  # http://localhost:3000/?debug=1
+npm run sim -- --users 30 --wave smoke --seed 7
+```
