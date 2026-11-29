@@ -1,15 +1,15 @@
 # Progress tracker
 
-Updated: 2026-11-30, ~03:45 IST. Plan: [02-BUILD-PLAN.md](02-BUILD-PLAN.md). Spec: [01-PRODUCT-SPEC.md](01-PRODUCT-SPEC.md).
+Updated: 2026-11-30, ~03:35 IST. Plan: [02-BUILD-PLAN.md](02-BUILD-PLAN.md). Spec: [01-PRODUCT-SPEC.md](01-PRODUCT-SPEC.md).
 
 ## Status by phase
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Human setup | 🟡 Partly done | ✅ Node installed (v26.13.1) · ✅ repo pushed · ⬜ form submitted · ⬜ Flagsmith account, warehouse, keys · ⬜ Vercel |
-| 1. Flagsmith objects | ⬜ Waiting on you | Flag `onboarding_assist` with variations `inline_help` and `ai_chat`, and 4 metrics (plan §1) |
+| 0. Human setup | 🟡 Partly done | ✅ Node installed (v26.13.1) · ✅ repo pushed · ✅ Flagsmith account, CLI login, warehouse, keys · ⬜ form submitted · ⬜ Vercel |
+| 1. Flagsmith objects | ✅ Done (CLI) | Flag `onboarding_assist` (310433) with variations `inline_help` (40635) and `ai_chat` (40636); metrics 2857–2860; experiment **3102 running** since 21:58 UTC |
 | 2. App skeleton, control form, events | ✅ Code done | `npm run build` passes. Not yet tested against a real Flagsmith environment (needs keys). |
-| 3. Simulator | ✅ Code done · ⬜ not run against Flagsmith | Dry run (3,000 visitors, local only): control 56.8%, inline_help 71.7%, ai_chat 67.3% completion, matching the plan's sanity check |
+| 3. Simulator | ✅ Smoke (30) and wave 1 (200) sent | Flagsmith assigned all 3 variants and enrolled every identity; the warehouse received the events (5 event types). Local wave-1 summary in `web/sim-output/w1.json`. |
 | 4. `inline_help` variant | ✅ Code done | ⓘ popover with explanation, example, common mistake and ✨ Explain for my business |
 | 5. AI route and `ai_chat` variant | ✅ Code done | `/api/assist` streams from Claude (`claude-opus-5-5`, low effort, refusal fallbacks). Mock mode tested locally; live mode needs `ANTHROPIC_API_KEY`. |
 | 6. `/experiment` page, README | 🟡 Page done | README still needs the final version once there are results |
@@ -35,16 +35,28 @@ Updated: 2026-11-30, ~03:45 IST. Plan: [02-BUILD-PLAN.md](02-BUILD-PLAN.md). Spe
 - `@flagsmith/nodejs` 9.5: `getExperimentFlag(name, identifier)` returns a flag whose `variant` is the variation key, or `"control"` for the control bucket. `trackEvent(event, { identifier, value?, metadata? })` and `close()` exist. All of them throw without `enableEvents: true`.
 - Next.js 16 with `cacheComponents` rejects `export const runtime`, so it was removed. The Node runtime is the default.
 
+## Flagsmith setup done through the CLI (reproducible)
+
+Project `AskorAbandon` (57133), environment **Development** (client key `Fr8xcUQoNWxvcS2fbnDmxd`).
+
+```bash
+flagsmith login
+flagsmith feature create onboarding_assist --value control --enabled -p 57133 -e Fr8xcUQoNWxvcS2fbnDmxd
+flagsmith feature variant add onboarding_assist --value inline_help --key inline_help --weight 0 -p 57133 -e Fr8xcUQoNWxvcS2fbnDmxd
+flagsmith feature variant add onboarding_assist --value ai_chat --key ai_chat --weight 0 -p 57133 -e Fr8xcUQoNWxvcS2fbnDmxd
+# metrics: POST api/v1/environments/<env key>/experiment-metrics/  {name, aggregation, direction, definition:{version:1,event}}
+# experiment: POST api/v1/environments/<env key>/experiments/ (feature, hypothesis, metrics, experiment_rollout 100% / 33 / 33)
+flagsmith api api/v1/environments/Fr8xcUQoNWxvcS2fbnDmxd/experiments/3102/start/ -X POST
+# server-side key for the simulator: POST api/v1/environments/<env key>/api-keys/ (written to web/.env.local, never committed)
+```
+
 ## Next steps (in order)
 
 1. **You:** submit the hackathon form with placeholders (`docs/03-SUBMISSION-DRAFT.md`).
-2. **You:** set up Flagsmith: create the project, enable the warehouse and send the first event, copy the client-side key, and create a server-side key.
-3. **You:** create the flag and the 4 metrics (plan §1). **Don't create the experiment yet.**
-4. Create `web/.env.local` from `web/.env.example` with both Flagsmith keys. Then run `npm run dev` and open `http://localhost:3000/?debug=1` to check that the variant shows up.
-5. **You:** create and start the experiment (plan §3.2: 100% rollout, 33/33 split, primary metric Onboarding completion).
-6. Run the smoke test `npm run sim -- --users 30 --wave smoke --seed 7`, check the console shows all 3 variants, then run wave 1: `npm run sim -- --users 200 --wave w1 --seed 1`.
-7. **You:** deploy on Vercel (root directory `web`, env vars `NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_KEY`, `AI_MODE=mock`, `ANTHROPIC_MODEL=claude-opus-5-5`). Add `ANTHROPIC_API_KEY` and `AI_MODE=live` when ready.
-8. Run waves 2 and 3, share the link, take screenshots, finalise the README, record the video and update the submission.
+2. **You:** open `http://localhost:3000/?debug=1` after `cd web; npm run dev` and check that the badge shows a variant and `in experiment: true`; click "new visitor" a few times to see all three.
+3. **You:** deploy on Vercel (root directory `web`, env vars `NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_KEY=Fr8xcUQoNWxvcS2fbnDmxd`, `AI_MODE=mock`, `ANTHROPIC_MODEL=claude-opus-5-5`). Add `ANTHROPIC_API_KEY` and `AI_MODE=live` when ready.
+4. Wave 2 (`--users 200 --wave w2 --seed 2`) at about T+4:30 and wave 3 (`--wave w3 --seed 3`) at about T+5:30. Share the live link for real traffic.
+5. Refresh results in Flagsmith, take 3 screenshots into `docs/screenshots/`, finalise the README, record the video, update the submission.
 
 ## Open questions and risks
 
