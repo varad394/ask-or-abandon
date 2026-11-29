@@ -4,7 +4,7 @@
 
 A [Flagsmith Experimentation](https://docs.flagsmith.com/experimentation) A/B test, built for the WeMakeDevs × Flagsmith hackathon (Track 1: Test Something Real).
 
-> 🚧 **Built during the hackathon.** This README is updated as work lands. Results and screenshots are added once the experiment has data.
+> **Status:** the app is built and the Flagsmith experiment is **running** with simulated traffic. Results and screenshots are added once enough data is in. Current status: [docs/PROGRESS.md](docs/PROGRESS.md).
 >
 > Live demo: *coming soon* · Demo video: *coming soon*
 
@@ -50,27 +50,39 @@ Both help variants use the same help content, so the experiment compares **how h
 
 ## Setup
 
-> These steps are finalised as the build lands. The planned commands are below.
+**Prerequisites:** Node.js 20+, a Flagsmith Cloud account, and the [Flagsmith CLI](https://docs.flagsmith.com/integrating-with-flagsmith/CLI) (`npm install -g @flagsmith/cli`). An Anthropic API key is optional; without it the assistant runs in mock mode.
 
-**Prerequisites:** Node.js 20+, a Flagsmith Cloud account, and optionally an Anthropic API key. Without a key, the AI runs in mock mode.
+### 1. Flagsmith (with the CLI)
+```bash
+flagsmith login
+# pick your project (-p) and environment client key (-e)
+flagsmith feature create onboarding_assist --value control --enabled -p <project> -e <env-key>
+flagsmith feature variant add onboarding_assist --value inline_help --key inline_help --weight 0 -p <project> -e <env-key>
+flagsmith feature variant add onboarding_assist --value ai_chat --key ai_chat --weight 0 -p <project> -e <env-key>
+```
+Then, in the dashboard or with `flagsmith api`:
+- Enable the managed warehouse (*Environment Settings → Warehouse*).
+- Create the 4 metrics in the table above (`POST api/v1/environments/<env-key>/experiment-metrics/`).
+- Create the experiment (100% rollout, inline_help 33 / ai_chat 33, so control gets 34) and start it (`POST .../experiments/<id>/start/`).
 
-1. **Flagsmith:**
-   - Enable the managed warehouse (*Environment Settings → Warehouse*).
-   - Create the flag `onboarding_assist` with value `control` and variations `inline_help` and `ai_chat` (each with a key).
-   - Create the 4 metrics from the table above.
-   - Create and start the experiment (100% rollout, 34/33/33).
-2. **App:**
-   ```bash
-   git clone https://github.com/varad394/ask-or-abandon.git
-   cd ask-or-abandon/web
-   npm install
-   cp .env.example .env.local   # fill in the keys
-   npm run dev                  # http://localhost:3000  (add ?debug=1 to see the variant)
-   ```
-3. **Simulated traffic:**
-   ```bash
-   npm run sim -- --users 200 --wave w1 --seed 1
-   ```
+The exact request bodies used for this project are in [docs/PROGRESS.md §4](docs/PROGRESS.md).
+
+### 2. App
+```bash
+git clone https://github.com/varad394/ask-or-abandon.git
+cd ask-or-abandon/web
+npm install
+cp .env.example .env.local   # fill in the keys
+npm run dev                  # http://localhost:3000/?debug=1 shows identity and variant
+```
+
+### 3. Simulated traffic
+```bash
+npm run sim -- --users 30 --wave smoke --seed 7     # smoke test
+npm run sim -- --users 200 --wave w1 --seed 1       # one wave; use a new wave name each run
+npm run sim -- --users 3000 --wave check --dry      # local only, no Flagsmith calls
+```
+Each run prints a per-variant table and writes `web/sim-output/<wave>.json`, which includes a per-field funnel.
 
 | Variable | Purpose |
 |---|---|
@@ -80,6 +92,17 @@ Both help variants use the same help content, so the experiment compares **how h
 | `ANTHROPIC_MODEL` | Defaults to `claude-opus-5-5` |
 | `AI_MODE` | `live` or `mock` |
 
+## Where Flagsmith is used in the code
+
+| File | What it does |
+|---|---|
+| [web/src/lib/experiment.ts](web/src/lib/experiment.ts) | Flag key, variant keys, event names (single source) |
+| [web/src/app/providers.tsx](web/src/app/providers.tsx) | `FlagsmithProvider` with an anonymous identity and `enableEvents: true` |
+| [web/src/components/OnboardingForm.tsx](web/src/components/OnboardingForm.tsx) | `useExperiment('onboarding_assist')` records the exposure and picks the variant |
+| [web/src/lib/track.ts](web/src/lib/track.ts) | `trackEvent` for errors, help, completion and duration; `flushEvents` before leaving |
+| [web/scripts/simulate.ts](web/scripts/simulate.ts) | Node SDK: `getExperimentFlag` per simulated identity, `trackEvent`, `close` |
+| [web/scripts/behavior-model.ts](web/scripts/behavior-model.ts) | The assumptions behind simulated behaviour |
+
 ## Results
 
 *Added once the experiment has data: Flagsmith screenshots, completion per variant, lift, credible interval, chance to beat control, the decision, and a per-field breakdown.*
@@ -88,6 +111,8 @@ Both help variants use the same help content, so the experiment compares **how h
 
 - [Product and experiment spec](docs/01-PRODUCT-SPEC.md)
 - [Build plan](docs/02-BUILD-PLAN.md)
+- [Progress and handoff](docs/PROGRESS.md)
+- [Submission draft](docs/03-SUBMISSION-DRAFT.md)
 
 ## Privacy note
 
