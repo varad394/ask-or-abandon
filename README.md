@@ -4,7 +4,7 @@
 
 A [Flagsmith Experimentation](https://docs.flagsmith.com/experimentation) A/B test, built for the WeMakeDevs × Flagsmith hackathon (Track 1: Test Something Real).
 
-> **Status:** the app is built and the Flagsmith experiment is **running** with simulated traffic. Results and screenshots are added once enough data is in. Current status: [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Result:** with 631 visitors enrolled, **inline ⓘ help** raised onboarding completion from 64.4% to 73.0% (+13.4% lift, 96.2% chance to beat control) and cut validation errors by 39%. It meets the decision rule. The AI chat also helped (+11.2%, 93.2%) but stayed under the 95% bar. Details are in [Results](#results).
 >
 > Live demo: *coming soon* · Demo video: *coming soon*
 
@@ -105,7 +105,50 @@ Each run prints a per-variant table and writes `web/sim-output/<wave>.json`, whi
 
 ## Results
 
-*Added once the experiment has data: Flagsmith screenshots, completion per variant, lift, credible interval, chance to beat control, the decision, and a per-field breakdown.*
+Source: Flagsmith Experimentation results for experiment 3102, refreshed 2026-11-30 02:54 UTC. **631 identities enrolled**: 630 simulated (smoke 30, w1/w2/w3 200 each) and 1 real visitor.
+
+### Primary: onboarding completion (`onboarding_completed`, occurrence)
+
+| Variant | Enrolled | Completed | Completion | Lift vs control | 95% credible interval | Chance to beat control |
+|---|---|---|---|---|---|---|
+| control | 208 | 134 | 64.4% | — | — | — |
+| **inline_help** | 215 | 157 | **73.0%** | **+13.4%** | [−1.4%, +28.1%] | **96.2%** |
+| ai_chat | 208 | 149 | 71.6% | +11.2% | [−3.6%, +25.9%] | 93.2% |
+
+### Guardrail and secondary metrics
+
+| Metric | control | inline_help | ai_chat |
+|---|---|---|---|
+| Validation errors per visitor (lower is better) | 0.51 | 0.31 (−38.9%, CI [−56.8%, −20.9%]) | 0.36 (−29.3%, CI [−49.2%, −9.3%]) |
+| Time to complete (lower is better) | baseline | +18.9% (CI [+1.5%, +36.3%]) | +24.0% (CI [+5.5%, +42.4%]) |
+| Help used (events) | 0 | 156 | 92 |
+
+### Decision
+
+**inline_help ships.** It has a 96.2% chance to beat control on completion (the bar is 95%), and validation errors went down, not up. ai_chat improved both metrics too but did not reach 95%. The cost is about 19% more time to finish, because people read the help. We accept that for +13% completion and 39% fewer errors.
+
+This matches the hypothesis: help that is visible next to the confusing field beats help you have to ask for.
+
+### Where people dropped off (simulator log)
+
+Abandonments per field, summed over `web/sim-output/{smoke,w1,w2,w3}.json`. These are the simulator's own counts, not Flagsmith output.
+
+| Field | control | inline_help | ai_chat |
+|---|---|---|---|
+| Work email | 2 | 1 | 1 |
+| Legal business name | 5 | 7 | 5 |
+| Business structure | 9 | 9 | 11 |
+| Registration number | 16 | 9 | 10 |
+| **Statement descriptor** | **21** | 9 | 8 |
+| Monthly volume | 5 | 8 | 9 |
+| Payout schedule | 5 | 6 | 4 |
+
+Most of the control arm's losses were at the two hardest jargon fields. Both kinds of help roughly halved them.
+
+### Honest caveats
+
+- **Simulated behaviour.** Flagsmith assigned every variant and received real exposure and conversion events, but visitor behaviour comes from the model in [web/scripts/behavior-model.ts](web/scripts/behavior-model.ts). The result shows the experiment pipeline works end to end and reflects the model's assumptions; it is not evidence about real merchants.
+- **Close to the threshold.** 96.2% is just over the 95% bar, and results were checked while traffic was still arriving. A rerun with real traffic is the next step.
 
 ## Docs
 
@@ -113,6 +156,7 @@ Each run prints a per-variant table and writes `web/sim-output/<wave>.json`, whi
 - [Build plan](docs/02-BUILD-PLAN.md)
 - [Progress and handoff](docs/PROGRESS.md)
 - [Submission draft](docs/03-SUBMISSION-DRAFT.md)
+- [Final submission text](docs/SUBMISSION-FINAL.md)
 
 ## Privacy note
 

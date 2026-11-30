@@ -1,0 +1,269 @@
+{
+  "wave": "w3",
+  "seed": 3,
+  "users": 200,
+  "dry": false,
+  "failures": 0,
+  "ranAt": "2026-11-30T02:48:57.694Z",
+  "model": {
+    "personas": [
+      {
+        "name": "novice",
+        "share": 0.45,
+        "expertise": 0.2
+      },
+      {
+        "name": "intermediate",
+        "share": 0.4,
+        "expertise": 0.5
+      },
+      {
+        "name": "expert",
+        "share": 0.15,
+        "expertise": 0.85
+      }
+    ],
+    "bounce": 0.05,
+    "distraction": 0.01,
+    "whenConfused": {
+      "noHelp": {
+        "abandon": 0.12,
+        "enterInvalid": 0.5,
+        "fixAfterError": 0.7
+      },
+      "inline_help": {
+        "useHelp": 0.6,
+        "resolved": 0.8
+      },
+      "ai_chat": {
+        "useHelp": 0.35,
+        "resolved": 0.9
+      }
+    },
+    "seconds": {
+      "fieldBaseMin": 4,
+      "fieldBaseMax": 8,
+      "perDifficulty": 10,
+      "confused": 15,
+      "errorAndFix": 20,
+      "inlineHelp": 8,
+      "chatHelp": 20
+    }
+  },
+  "summary": [
+    {
+      "variant": "control",
+      "visitors": 59,
+      "inExperiment": 59,
+      "completed %": 66.1,
+      "errors/visitor": 0.59,
+      "help/visitor": 0,
+      "avg seconds": 95
+    },
+    {
+      "variant": "inline_help",
+      "visitors": 73,
+      "inExperiment": 73,
+      "completed %": 78.1,
+      "errors/visitor": 0.27,
+      "help/visitor": 0.63,
+      "avg seconds": 95.1
+    },
+    {
+      "variant": "ai_chat",
+      "visitors": 68,
+      "inExperiment": 68,
+      "completed %": 63.2,
+      "errors/visitor": 0.26,
+      "help/visitor": 0.46,
+      "avg seconds": 103.8
+    }
+  ],
+  "rawVariantValues": {
+    "control": 59,
+    "ai_chat": 68,
+    "inline_help": 73
+  },
+  "byVariant": {
+    "control": {
+      "n": 59,
+      "inExperiment": 59,
+      "bounced": 0,
+      "completed": 39,
+      "errors": 35,
+      "helpUsed": 0,
+      "totalSeconds": 3703.2000000000003,
+      "perField": {
+        "work_email": {
+          "reached": 59,
+          "confused": 2,
+          "helped": 0,
+          "errors": 1,
+          "abandoned": 1
+        },
+        "legal_name": {
+          "reached": 58,
+          "confused": 8,
+          "helped": 0,
+          "errors": 4,
+          "abandoned": 0
+        },
+        "business_structure": {
+          "reached": 58,
+          "confused": 14,
+          "helped": 0,
+          "errors": 5,
+          "abandoned": 3
+        },
+        "registration_number": {
+          "reached": 55,
+          "confused": 15,
+          "helped": 0,
+          "errors": 6,
+          "abandoned": 4
+        },
+        "statement_descriptor": {
+          "reached": 51,
+          "confused": 20,
+          "helped": 0,
+          "errors": 11,
+          "abandoned": 6
+        },
+        "monthly_volume": {
+          "reached": 45,
+          "confused": 9,
+          "helped": 0,
+          "errors": 5,
+          "abandoned": 3
+        },
+        "payout_schedule": {
+          "reached": 42,
+          "confused": 7,
+          "helped": 0,
+          "errors": 3,
+          "abandoned": 3
+        }
+      }
+    },
+    "inline_help": {
+      "n": 73,
+      "inExperiment": 73,
+      "bounced": 3,
+      "completed": 57,
+      "errors": 20,
+      "helpUsed": 46,
+      "totalSeconds": 5420.499999999997,
+      "perField": {
+        "work_email": {
+          "reached": 70,
+          "confused": 2,
+          "helped": 0,
+          "errors": 1,
+          "abandoned": 0
+        },
+        "legal_name": {
+          "reached": 70,
+          "confused": 11,
+          "helped": 9,
+          "errors": 2,
+          "abandoned": 0
+        },
+        "business_structure": {
+          "reached": 70,
+          "confused": 12,
+          "helped": 8,
+          "errors": 1,
+          "abandoned": 4
+        },
+        "registration_number": {
+          "reached": 66,
+          "confused": 17,
+          "helped": 10,
+          "errors": 4,
+          "abandoned": 2
+        },
+        "statement_descriptor": {
+          "reached": 64,
+          "confused": 22,
+          "helped": 10,
+          "errors": 6,
+          "abandoned": 3
+        },
+        "monthly_volume": {
+          "reached": 61,
+          "confused": 12,
+          "helped": 6,
+          "errors": 5,
+          "abandoned": 2
+        },
+        "payout_schedule": {
+          "reached": 59,
+          "confused": 5,
+          "helped": 3,
+          "errors": 1,
+          "abandoned": 2
+        }
+      }
+    },
+    "ai_chat": {
+      "n": 68,
+      "inExperiment": 68,
+      "bounced": 3,
+      "completed": 43,
+      "errors": 18,
+      "helpUsed": 31,
+      "totalSeconds": 4463.800000000001,
+      "perField": {
+        "work_email": {
+          "reached": 65,
+          "confused": 2,
+          "helped": 0,
+          "errors": 1,
+          "abandoned": 1
+        },
+        "legal_name": {
+          "reached": 64,
+          "confused": 10,
+          "helped": 3,
+          "errors": 2,
+          "abandoned": 3
+        },
+        "business_structure": {
+          "reached": 61,
+          "confused": 13,
+          "helped": 4,
+          "errors": 1,
+          "abandoned": 5
+        },
+        "registration_number": {
+          "reached": 56,
+          "confused": 18,
+          "helped": 6,
+          "errors": 2,
+          "abandoned": 4
+        },
+        "statement_descriptor": {
+          "reached": 52,
+          "confused": 21,
+          "helped": 11,
+          "errors": 5,
+          "abandoned": 3
+        },
+        "monthly_volume": {
+          "reached": 49,
+          "confused": 12,
+          "helped": 4,
+          "errors": 3,
+          "abandoned": 5
+        },
+        "payout_schedule": {
+          "reached": 44,
+          "confused": 8,
+          "helped": 3,
+          "errors": 4,
+          "abandoned": 1
+        }
+      }
+    }
+  }
+}
