@@ -6,7 +6,7 @@ A [Flagsmith Experimentation](https://docs.flagsmith.com/experimentation) A/B te
 
 > **Result:** with 631 visitors enrolled, **inline ⓘ help** raised onboarding completion from 64.4% to 73.0% (+13.3% lift, 96.2% chance to beat control) and cut validation errors by 39%. It meets the decision rule. The AI chat also helped (+11.2%, 93.2%) but stayed under the 95% bar. Details are in [Results](#results).
 >
-> Live demo: *coming soon* · Demo video: *coming soon*
+> Live demo: https://ask-or-abandon.vercel.app (add `?debug=1` to see your variant) · Demo video: *coming soon*
 
 ---
 

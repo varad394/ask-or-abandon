@@ -8,7 +8,7 @@ Status as of 2026-11-30 09:20 IST. Results are from the Flagsmith results API, r
 | Flagsmith flag, 4 metrics, experiment 3102 | ✅ running since 2026-11-29 21:58 UTC |
 | Simulated traffic in Flagsmith | ✅ 630 identities in 4 waves (smoke 30, w1/w2/w3 200 each) + 1 real visitor = 631 enrolled |
 | Flagsmith results | ✅ computed; inline_help meets the decision rule (96.2% chance to beat control, errors down) |
-| Live demo (Vercel) | ⚠ build passes; production URL still being sorted out |
+| Live demo (Vercel) | ✅ https://ask-or-abandon.vercel.app |
 | Screenshots in `docs/screenshots/` | ✅ 1-results, 1b-results-table, 2-exposures, 3-setup |
 | Demo video | ✅ recorded (2:34); ⚠ upload and paste link |
 | Hackathon form | ⚠ owner submits |
@@ -28,9 +28,9 @@ Track 1: Test Something Real
 https://github.com/varad394/ask-or-abandon
 ```
 
-## Live demo ⚠
+## Live demo
 ```
-<Vercel production URL, once it serves the app>
+https://ask-or-abandon.vercel.app
 ```
 
 ## Demo video ⚠
