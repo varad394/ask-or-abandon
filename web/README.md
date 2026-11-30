@@ -1,6 +1,6 @@
 # web
 
-The Next.js app for Ask or Abandon, live at https://ask-or-abandon.vercel.app. See the [root README](../README.md) for setup and [docs/PROGRESS.md](../docs/PROGRESS.md) for status.
+The Next.js app for Ask or Abandon. See the [root README](../README.md) for setup and [docs/PROGRESS.md](../docs/PROGRESS.md) for status.
 
 ```bash
 npm install

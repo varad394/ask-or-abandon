@@ -1,6 +1,6 @@
 # Final submission (copy-paste into the WeMakeDevs form)
 
-Status as of 2026-11-30 08:30 IST. Results are from the Flagsmith results API, refreshed 2026-11-30 02:54 UTC (08:24 IST). Fields marked ⚠ still need a person or a later number.
+Status as of 2026-11-30 09:20 IST. Results are from the Flagsmith results API, refreshed 2026-11-30 02:54 UTC (08:24 IST). Fields marked ⚠ still need a person or a later number.
 
 | Item | Status |
 |---|---|
@@ -8,9 +8,9 @@ Status as of 2026-11-30 08:30 IST. Results are from the Flagsmith results API, r
 | Flagsmith flag, 4 metrics, experiment 3102 | ✅ running since 2026-11-29 21:58 UTC |
 | Simulated traffic in Flagsmith | ✅ 630 identities in 4 waves (smoke 30, w1/w2/w3 200 each) + 1 real visitor = 631 enrolled |
 | Flagsmith results | ✅ computed; inline_help meets the decision rule (96.2% chance to beat control, errors down) |
-| Live demo (Vercel) | ✅ https://ask-or-abandon.vercel.app |
-| Screenshots in `docs/screenshots/` | ⚠ none |
-| Demo video | ⚠ not recorded |
+| Live demo (Vercel) | ⚠ build passes; production URL still being sorted out |
+| Screenshots in `docs/screenshots/` | ✅ 1-results, 1b-results-table, 2-exposures, 3-setup |
+| Demo video | ✅ recorded (2:34); ⚠ upload and paste link |
 | Hackathon form | ⚠ owner submits |
 
 ---
@@ -28,9 +28,9 @@ Track 1: Test Something Real
 https://github.com/varad394/ask-or-abandon
 ```
 
-## Live demo
+## Live demo ⚠
 ```
-https://ask-or-abandon.vercel.app
+<Vercel production URL, once it serves the app>
 ```
 
 ## Demo video ⚠
@@ -84,16 +84,16 @@ Results (Flagsmith, 631 enrolled: control 208 / inline_help 215 / ai_chat 208):
 • Secondary, time to complete: both help variants were slower (inline_help +18.9%, ai_chat +24.0%), because reading help takes time.
 • Per field (simulator log): in control, most abandonment was at Statement descriptor (21) and Registration number (16), the two hardest fields. Inline help cut these to 9 and 9; chat to 8 and 10.
 
-Decision: inline_help passes our rule (≥95% chance to beat control on completion and no increase in validation errors), so it is the winner and is rolled out to everyone with the same flag. ai_chat also helped but stayed just under the bar (93.2%). The trade-off is ~19% longer completion time, which we accept for +13% completion and ~39% fewer errors. Caveats: the win is close to the 95% threshold, the results were checked more than once while traffic was arriving, and behaviour is simulated, so a real-traffic rerun is the next step.
+Decision: inline_help passes our rule (≥95% chance to beat control on completion and no increase in validation errors), so it is the winner and gets rolled out to everyone with the same flag (End Experiment → serve inline_help). ai_chat also helped but stayed just under the bar (93.2%). The trade-off is ~19% longer completion time, which we accept for +13% completion and ~39% fewer errors. Caveats: the win is close to the 95% threshold, the results were checked more than once while traffic was arriving, and behaviour is simulated, so a real-traffic rerun is the next step.
 ```
 
-## [Track 1] Screenshots (up to 3) ⚠
-Flagsmith → Experiments → *AI help on onboarding fields*:
-1. Results scorecards and analysis table
-2. Exposures panel (enrolment per variation over time)
-3. Experiment setup (flag, split, metrics)
+## [Track 1] Screenshots (up to 3)
+Upload these from `docs/screenshots/`:
+1. `1-results.png`: 631 enrolled, winning variation inline_help, 96% chance to be best, +13.3% lift, analysis chart
+2. `2-exposures.png`: enrolment per variation over time (208 / 208 / 215)
+3. `3-setup.png`: "96% Winner Probability Confirmed", hypothesis, flag, primary metric, 34/33/33 rollout
 
-Save them as `docs/screenshots/1-results.png`, `2-exposures.png` and `3-setup.png`.
+Spare: `1b-results-table.png` (per-variant table with credible intervals).
 
 ## Feedback
 ```
