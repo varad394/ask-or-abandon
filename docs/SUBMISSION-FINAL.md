@@ -78,7 +78,7 @@ Traffic: 630 simulated visitors in 4 waves via the Flagsmith Node SDK, plus 1 re
 
 Results (Flagsmith, 631 enrolled: control 208 / inline_help 215 / ai_chat 208):
 • Completion: control 64.4% (134/208), inline_help 73.0% (157/215), ai_chat 71.6% (149/208).
-• inline_help vs control: lift +13.4%, 95% credible interval [−1.4%, +28.1%], chance to beat control 96.2%.
+• inline_help vs control: lift +13.3%, 95% credible interval [−1.4%, +28.1%], chance to beat control 96.2%.
 • ai_chat vs control: lift +11.2%, 95% CI [−3.6%, +25.9%], chance to beat control 93.2%.
 • Guardrail, validation errors per visitor: control 0.51, inline_help 0.31 (−38.9%, CI [−56.8%, −20.9%]), ai_chat 0.36 (−29.3%, CI [−49.2%, −9.3%]). Both help variants reduced errors.
 • Secondary, time to complete: both help variants were slower (inline_help +18.9%, ai_chat +24.0%), because reading help takes time.

@@ -4,7 +4,7 @@
 
 A [Flagsmith Experimentation](https://docs.flagsmith.com/experimentation) A/B test, built for the WeMakeDevs × Flagsmith hackathon (Track 1: Test Something Real).
 
-> **Result:** with 631 visitors enrolled, **inline ⓘ help** raised onboarding completion from 64.4% to 73.0% (+13.4% lift, 96.2% chance to beat control) and cut validation errors by 39%. It meets the decision rule. The AI chat also helped (+11.2%, 93.2%) but stayed under the 95% bar. Details are in [Results](#results).
+> **Result:** with 631 visitors enrolled, **inline ⓘ help** raised onboarding completion from 64.4% to 73.0% (+13.3% lift, 96.2% chance to beat control) and cut validation errors by 39%. It meets the decision rule. The AI chat also helped (+11.2%, 93.2%) but stayed under the 95% bar. Details are in [Results](#results).
 >
 > Live demo: *coming soon* · Demo video: *coming soon*
 
@@ -112,7 +112,7 @@ Source: Flagsmith Experimentation results for experiment 3102, refreshed 2026-11
 | Variant | Enrolled | Completed | Completion | Lift vs control | 95% credible interval | Chance to beat control |
 |---|---|---|---|---|---|---|
 | control | 208 | 134 | 64.4% | — | — | — |
-| **inline_help** | 215 | 157 | **73.0%** | **+13.4%** | [−1.4%, +28.1%] | **96.2%** |
+| **inline_help** | 215 | 157 | **73.0%** | **+13.3%** | [−1.4%, +28.1%] | **96.2%** |
 | ai_chat | 208 | 149 | 71.6% | +11.2% | [−3.6%, +25.9%] | 93.2% |
 
 ### Guardrail and secondary metrics

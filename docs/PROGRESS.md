@@ -36,7 +36,7 @@ Read in this order: this file → [02-BUILD-PLAN.md](02-BUILD-PLAN.md) (phases, 
 | w2 | 200 | 2 | `web/sim-output/w2.json` | 68 / 66 / 66 | 60.3 / 78.8 / 78.8 |
 | w3 | 200 | 3 | `web/sim-output/w3.json` | 59 / 73 / 68 | 66.1 / 78.1 / 63.2 |
 
-**Flagsmith results (2026-11-30 02:54 UTC, 631 enrolled):** completion control 64.4% (134/208), inline_help 73.0% (157/215, lift +13.4%, CI [−1.4%, +28.1%], 96.2% to beat control), ai_chat 71.6% (149/208, lift +11.2%, CI [−3.6%, +25.9%], 93.2%). Errors per visitor 0.51 / 0.31 / 0.36.
+**Flagsmith results (2026-11-30 02:54 UTC, 631 enrolled):** completion control 64.4% (134/208), inline_help 73.0% (157/215, lift +13.3%, CI [−1.4%, +28.1%], 96.2% to beat control), ai_chat 71.6% (149/208, lift +11.2%, CI [−3.6%, +25.9%], 93.2%). Errors per visitor 0.51 / 0.31 / 0.36.
 
 These are the simulator's own counts, not Flagsmith results. At this sample size they are mostly noise. Flagsmith's results screen is the source for the write-up.
 
