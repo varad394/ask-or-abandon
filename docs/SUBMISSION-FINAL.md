@@ -10,8 +10,8 @@ Status as of 2026-11-30 09:20 IST. Results are from the Flagsmith results API, r
 | Flagsmith results | ✅ computed; inline_help meets the decision rule (96.2% chance to beat control, errors down) |
 | Live demo (Vercel) | ✅ https://ask-or-abandon.vercel.app |
 | Screenshots in `docs/screenshots/` | ✅ 1-results, 1b-results-table, 2-exposures, 3-setup |
-| Demo video | ✅ recorded (2:34); ⚠ upload and paste link |
-| Hackathon form | ⚠ owner submits |
+| Demo video | ✅ https://youtu.be/Xmyn9IoVmWk |
+| Hackathon form | ✅ submitted |
 
 ---
 
@@ -33,9 +33,9 @@ https://github.com/varad394/ask-or-abandon
 https://ask-or-abandon.vercel.app
 ```
 
-## Demo video ⚠
+## Demo video
 ```
-<YouTube unlisted / Loom URL>
+https://youtu.be/Xmyn9IoVmWk
 ```
 
 ## What did you build, and what problem does it solve?

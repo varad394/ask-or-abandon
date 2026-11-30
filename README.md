@@ -6,7 +6,7 @@ A [Flagsmith Experimentation](https://docs.flagsmith.com/experimentation) A/B te
 
 > **Result:** with 631 visitors enrolled, **inline ⓘ help** raised onboarding completion from 64.4% to 73.0% (+13.3% lift, 96.2% chance to beat control) and cut validation errors by 39%. It meets the decision rule. The AI chat also helped (+11.2%, 93.2%) but stayed under the 95% bar. Details are in [Results](#results).
 >
-> Live demo: https://ask-or-abandon.vercel.app (add `?debug=1` to see your variant) · Demo video: *coming soon*
+> **Live site:** https://ask-or-abandon.vercel.app · **Take the experiment:** https://ask-or-abandon.vercel.app/try (add `?debug=1` to see your variant) · **Demo video:** https://youtu.be/Xmyn9IoVmWk
 
 ---
 
@@ -73,7 +73,7 @@ git clone https://github.com/varad394/ask-or-abandon.git
 cd ask-or-abandon/web
 npm install
 cp .env.example .env.local   # fill in the keys
-npm run dev                  # http://localhost:3000/?debug=1 shows identity and variant
+npm run dev                  # http://localhost:3000 landing page · /try?debug=1 the form with identity and variant
 ```
 
 ### 3. Simulated traffic
@@ -96,6 +96,8 @@ Each run prints a per-variant table and writes `web/sim-output/<wave>.json`, whi
 
 | File | What it does |
 |---|---|
+| [web/src/app/(site)/page.tsx](web/src/app/(site)/page.tsx) | Landing page (`/`): pitch, workflow and architecture diagrams, results, resources. Loads no Flagsmith code |
+| [web/src/app/(experiment)/layout.tsx](web/src/app/(experiment)/layout.tsx) | Wraps only `/try` and `/done` in the Flagsmith provider, so only the form creates identities and exposures |
 | [web/src/lib/experiment.ts](web/src/lib/experiment.ts) | Flag key, variant keys, event names (single source) |
 | [web/src/app/providers.tsx](web/src/app/providers.tsx) | `FlagsmithProvider` with an anonymous identity and `enableEvents: true` |
 | [web/src/components/OnboardingForm.tsx](web/src/components/OnboardingForm.tsx) | `useExperiment('onboarding_assist')` records the exposure and picks the variant |

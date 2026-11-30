@@ -8,3 +8,104 @@
 body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Anchored sections clear the sticky nav. */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Hero backdrop: faint grid fading out at the edges. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* ---------- scroll reveal (only hides when JS is there to reveal) ---------- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bars grow from zero once their Reveal wrapper is shown. */
+.bar-v {
+  height: var(--v);
+}
+.bar-h {
+  width: var(--v);
+}
+html.js [data-reveal] .bar-v {
+  height: 0;
+  transition: height 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.2s);
+}
+html.js [data-reveal] .bar-h {
+  width: 0;
+  transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.2s);
+}
+html.js [data-reveal][data-shown] .bar-v {
+  height: var(--v);
+}
+html.js [data-reveal][data-shown] .bar-h {
+  width: var(--v);
+}
+
+/* ---------- diagrams ---------- */
+.flow-line {
+  stroke-dasharray: 7 8;
+  animation: flow-dash 1.1s linear infinite;
+}
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-line,
+  .pulse-dot {
+    animation: none;
+  }
+  .packet {
+    display: none;
+  }
+  html.js [data-reveal],
+  html.js [data-reveal] .bar-v,
+  html.js [data-reveal] .bar-h {
+    transition: none;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  html.js [data-reveal] .bar-v {
+    height: var(--v);
+  }
+  html.js [data-reveal] .bar-h {
+    width: var(--v);
+  }
+}

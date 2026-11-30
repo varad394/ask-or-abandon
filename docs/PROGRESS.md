@@ -1,6 +1,6 @@
 # Progress tracker and handoff
 
-Updated: 2026-11-30, ~09:25 IST (handoff to Yasir). Deadline: about **10:00 IST on 2026-11-30** (from the owner's timer; the hackathon page originally said 20:00 IST on Nov 29, so confirm on the submission form). Nothing may be committed after the deadline.
+Updated: 2026-11-30 (after submission). Deadline: about **10:00 IST on 2026-11-30** (from the owner's timer; the hackathon page originally said 20:00 IST on Nov 29, so confirm on the submission form). Nothing may be committed after the deadline.
 
 Read in this order: this file → [02-BUILD-PLAN.md](02-BUILD-PLAN.md) (phases, cut list, troubleshooting) → [01-PRODUCT-SPEC.md](01-PRODUCT-SPEC.md) (names and design) → [03-SUBMISSION-DRAFT.md](03-SUBMISSION-DRAFT.md) (form text and video script). Repo rules for agents are in [../CLAUDE.md](../CLAUDE.md).
 
@@ -12,7 +12,8 @@ Read in this order: this file → [02-BUILD-PLAN.md](02-BUILD-PLAN.md) (phases, 
 - **The Flagsmith experiment is set up and running** (experiment id `3102`), created through the Flagsmith CLI. Simulated traffic so far: smoke (30) and wave 1 (200).
 - **Done 08:35 IST:** waves 2 and 3 sent (631 enrolled), Flagsmith results refreshed, README results section and `docs/SUBMISSION-FINAL.md` filled in. **inline_help wins** (96.2% chance to beat control, errors −39%).
 - **Done 09:25 IST:** Flagsmith screenshots in `docs/screenshots/`, demo video recorded (2:34, kept outside the repo), Vercel build passes with Root Directory `web`, live URL https://ask-or-abandon.vercel.app added to the docs.
-- **Not yet done:** production domain serving the app (being fixed), video upload + link, End Experiment → serve inline_help (optional), final form submission.
+- **After submission:** Vercel fixed (Framework Preset was "Other"; now Next.js). Video at https://youtu.be/Xmyn9IoVmWk. New landing page at `/` (pitch, animated workflow and architecture diagrams, results, resources); the form moved to `/try` and only `/try` and `/done` load Flagsmith.
+- **Optional:** End Experiment → serve inline_help.
 - **Commit rules from the owner:** commit and push often; **no `Co-Authored-By` or any attribution lines** in commit messages; keep this file updated after every chunk of work; commit everything before stopping.
 
 ## 2. Status by phase
@@ -102,7 +103,7 @@ If you're working on another machine, recreate it from `web/.env.example`. Get a
 
 ### Owner (needs a person)
 1. **Submit the hackathon form** with placeholders now (`docs/03-SUBMISSION-DRAFT.md`), and update it at the end.
-2. **Browser check:** run `cd web; npm run dev` and open http://localhost:3000/?debug=1. The badge should show a variant and `in experiment: true`. "new visitor ↻" should show all three versions.
+2. **Browser check:** run `cd web; npm run dev` and open http://localhost:3000/try?debug=1. The badge should show a variant and `in experiment: true`. "new visitor ↻" should show all three versions.
 3. **Deploy on Vercel:** import `varad394/ask-or-abandon`, set Root Directory to `web`, and add the env vars `NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_KEY=Fr8xcUQoNWxvcS2fbnDmxd`, `AI_MODE=mock` and `ANTHROPIC_MODEL=claude-opus-5-5`. Put the URL in this file and the README.
 4. **Optional, live AI:** create an `ANTHROPIC_API_KEY` at platform.claude.com with a spend limit. Add it with `AI_MODE=live` in Vercel and `web/.env.local`.
 5. Share the live link for real traffic.

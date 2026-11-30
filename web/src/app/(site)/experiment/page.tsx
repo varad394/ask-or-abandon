@@ -1,4 +1,5 @@
-const REPO = "https://github.com/varad394/ask-or-abandon";
+import Link from "next/link";
+import { REPO } from "@/lib/results";
 
 const METRICS = [
   ["Onboarding completion", "onboarding_completed", "Occurrence, higher is better", "Primary"],
@@ -87,9 +88,12 @@ export default function ExperimentPage() {
       </p>
 
       <p className="mt-10 flex gap-4 text-sm">
-        <a href="/" className="text-indigo-600 underline">
+        <Link href="/try" className="text-indigo-600 underline">
           Try the form
-        </a>
+        </Link>
+        <Link href="/#results" className="text-indigo-600 underline">
+          See the results
+        </Link>
         <a href={REPO} className="text-indigo-600 underline">
           Source and results on GitHub
         </a>

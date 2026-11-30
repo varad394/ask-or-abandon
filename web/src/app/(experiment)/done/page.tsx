@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useFlagsmith } from "@flagsmith/flagsmith/react";
 import { resetVisitor } from "@/lib/visitor";
 
@@ -17,15 +18,15 @@ export default function Done() {
         onClick={async () => {
           await flagsmith.flushEvents();
           resetVisitor();
-          window.location.href = "/";
+          window.location.assign("/try");
         }}
       >
         Start over as a new visitor
       </button>
       <p className="mt-6 text-sm">
-        <a href="/experiment" className="text-indigo-600 underline">
+        <Link href="/" className="text-indigo-600 underline">
           What was this experiment about?
-        </a>
+        </Link>
       </p>
     </main>
   );

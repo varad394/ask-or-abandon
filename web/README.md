@@ -5,6 +5,6 @@ The Next.js app for Ask or Abandon, live at https://ask-or-abandon.vercel.app. S
 ```bash
 npm install
 cp .env.example .env.local   # fill in keys
-npm run dev                  # http://localhost:3000/?debug=1
+npm run dev                  # http://localhost:3000 (landing) · /try?debug=1 (the experiment)
 npm run sim -- --users 30 --wave smoke --seed 7
 ```
