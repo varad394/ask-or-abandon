@@ -1,6 +1,6 @@
 # Progress tracker and handoff
 
-Updated: 2026-11-30, ~08:35 IST (handoff to Yasir). Deadline: about **10:00 IST on 2026-11-30** (from the owner's timer; the hackathon page originally said 20:00 IST on Nov 29, so confirm on the submission form). Nothing may be committed after the deadline.
+Updated: 2026-11-30, ~09:25 IST (handoff to Yasir). Deadline: about **10:00 IST on 2026-11-30** (from the owner's timer; the hackathon page originally said 20:00 IST on Nov 29, so confirm on the submission form). Nothing may be committed after the deadline.
 
 Read in this order: this file → [02-BUILD-PLAN.md](02-BUILD-PLAN.md) (phases, cut list, troubleshooting) → [01-PRODUCT-SPEC.md](01-PRODUCT-SPEC.md) (names and design) → [03-SUBMISSION-DRAFT.md](03-SUBMISSION-DRAFT.md) (form text and video script). Repo rules for agents are in [../CLAUDE.md](../CLAUDE.md).
 
@@ -11,7 +11,8 @@ Read in this order: this file → [02-BUILD-PLAN.md](02-BUILD-PLAN.md) (phases, 
 - **Code is complete for Phases 2–5** (form, inline help, AI chat, assist API, simulator, `/experiment`, `/done`). `npm run build` passes.
 - **The Flagsmith experiment is set up and running** (experiment id `3102`), created through the Flagsmith CLI. Simulated traffic so far: smoke (30) and wave 1 (200).
 - **Done 08:35 IST:** waves 2 and 3 sent (631 enrolled), Flagsmith results refreshed, README results section and `docs/SUBMISSION-FINAL.md` filled in. **inline_help wins** (96.2% chance to beat control, errors −39%).
-- **Not yet done:** Vercel deploy, screenshots, demo video, End Experiment → serve inline_help (optional), final submission. Yasir (`YasirAhmadX`) needs collaborator access to push.
+- **Done 09:25 IST:** Flagsmith screenshots in `docs/screenshots/`, demo video recorded (2:34, kept outside the repo), Vercel build passes with Root Directory `web`, live URL https://ask-or-abandon.vercel.app added to the docs.
+- **Not yet done:** production domain serving the app (being fixed), video upload + link, End Experiment → serve inline_help (optional), final form submission.
 - **Commit rules from the owner:** commit and push often; **no `Co-Authored-By` or any attribution lines** in commit messages; keep this file updated after every chunk of work; commit everything before stopping.
 
 ## 2. Status by phase
@@ -25,7 +26,7 @@ Read in this order: this file → [02-BUILD-PLAN.md](02-BUILD-PLAN.md) (phases, 
 | 4. `inline_help` variant | ✅ | ⓘ popover with explanation, example, common mistake, ✨ Explain for my business |
 | 5. AI route and `ai_chat` variant | ✅ code | Mock mode tested locally. Live mode needs `ANTHROPIC_API_KEY` (optional, owner). |
 | 6. `/experiment` page, README | 🟡 | Page done. README has setup and Flagsmith usage; the results section is still a placeholder. |
-| 7. Results, video, submission | 🟡 | Results ✅ (README, SUBMISSION-FINAL). Video, screenshots, deploy, form ⬜ |
+| 7. Results, video, submission | 🟡 | Results ✅ · screenshots ✅ · video recorded ✅ · video link, live domain, form ⬜ |
 
 ## 3. Simulated traffic so far
 
