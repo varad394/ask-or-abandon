@@ -122,12 +122,13 @@ Source: Flagsmith Experimentation results for experiment 3102, refreshed 2026-11
 | Metric | control | inline_help | ai_chat |
 |---|---|---|---|
 | Validation errors per visitor (lower is better) | 0.51 | 0.31 (−38.9%, CI [−56.8%, −20.9%]) | 0.36 (−29.3%, CI [−49.2%, −9.3%]) |
-| Time to complete (lower is better) | baseline | +18.9% (CI [+1.5%, +36.3%]) | +24.0% (CI [+5.5%, +42.4%]) |
+| Time to complete, Flagsmith mean per enrolled visitor (lower is better) | baseline | +18.9% (CI [+1.5%, +36.3%]) | +24.0% (CI [+5.5%, +42.4%]) |
+| Time to complete, mean per finisher (derived: Flagsmith sum ÷ completions) | 93 s | 98 s (+5%) | 104 s (+11%) |
 | Help used (events) | 0 | 156 | 92 |
 
 ### Decision
 
-**inline_help ships.** It has a 96.2% chance to beat control on completion (the bar is 95%), and validation errors went down, not up. ai_chat improved both metrics too but did not reach 95%. The cost is about 19% more time to finish, because people read the help. We accept that for +13% completion and 39% fewer errors.
+**inline_help ships.** It has a 96.2% chance to beat control on completion (the bar is 95%), and validation errors went down, not up. ai_chat improved both metrics too but did not reach 95%. The cost is a little more time: about 5% longer per person who finishes (98 s vs 93 s). Flagsmith's time metric shows +18.9%, but it averages over every enrolled visitor with non-finishers counted as zero, so an arm with more finishers looks slower. We accept a few extra seconds for +13% completion and 39% fewer errors.
 
 This matches the hypothesis: help that is visible next to the confusing field beats help you have to ask for.
 

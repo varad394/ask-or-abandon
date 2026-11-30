@@ -87,3 +87,48 @@ export const INLINE_DROPOFF: Record<FieldId, number> = {
   monthly_volume: 8,
   payout_schedule: 6,
 };
+
+/** Arm colours used by every chart on the site. */
+export const ARM_COLOR: Record<ArmKey, string> = {
+  control: "#94a3b8",
+  inline_help: "#10b981",
+  ai_chat: "#d946ef",
+};
+
+/**
+ * Cumulative series per UTC hour, from Flagsmith's exposures_timeseries and
+ * conversions_timeseries (hourly new identities, summed here). Hours with no
+ * new identities carry the previous total. Traffic came in waves: smoke + wave 1
+ * at 21:00 UTC, one real visitor at 22:00, waves 2 and 3 at 02:00.
+ */
+export const HOURS = ["21:00", "22:00", "23:00", "00:00", "01:00", "02:00"];
+export const ENROLLED_OVER_TIME: Record<ArmKey, number[]> = {
+  control: [80, 81, 81, 81, 81, 208],
+  inline_help: [76, 76, 76, 76, 76, 215],
+  ai_chat: [74, 74, 74, 74, 74, 208],
+};
+export const CONVERTED_OVER_TIME: Record<ArmKey, number[]> = {
+  control: [54, 54, 54, 54, 54, 134],
+  inline_help: [48, 48, 48, 48, 48, 157],
+  ai_chat: [54, 54, 54, 54, 54, 149],
+};
+
+/** Guardrail: validation_error count per enrolled visitor, with Flagsmith's lift and 95% CI (lower is better). */
+export const ERRORS = {
+  perVisitor: { control: 0.51, inline_help: 0.31, ai_chat: 0.36 } as Record<ArmKey, number>,
+  lift: { inline_help: -38.9, ai_chat: -29.3 },
+  ci: { inline_help: [-56.8, -20.9], ai_chat: [-49.2, -9.3] } as Record<"inline_help" | "ai_chat", [number, number]>,
+  chanceBetter: { inline_help: 99.9, ai_chat: 99.8 },
+};
+
+/**
+ * Secondary: onboarding_duration_seconds. Flagsmith's Mean is per enrolled
+ * visitor (non-finishers count as 0), so more finishers raises it. The
+ * per-finisher mean is derived from the same Flagsmith sums / completions.
+ */
+export const DURATION = {
+  sumSeconds: { control: 12510.2, inline_help: 15376.4, ai_chat: 15507.1 } as Record<ArmKey, number>,
+  flagsmithLift: { inline_help: 18.9, ai_chat: 24.0 },
+};
+
+export const HELP_USED = { control: 0, inline_help: 156, ai_chat: 92 } as Record<ArmKey, number>;

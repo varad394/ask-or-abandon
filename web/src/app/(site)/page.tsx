@@ -6,9 +6,16 @@ import { Reveal } from "@/components/site/Reveal";
 import { ChatMock, ControlMock, InlineMock } from "@/components/site/VariantMock";
 import { VideoEmbed } from "@/components/site/VideoEmbed";
 import { FIELDS } from "@/lib/fields";
+import { ArmLegend, CiPlot, OverTimeChart, ResultsTable } from "@/components/site/ResultsCharts";
 import {
+  ARM_COLOR,
   ARMS,
   CONTROL_DROPOFF,
+  CONVERTED_OVER_TIME,
+  DURATION,
+  ENROLLED_OVER_TIME,
+  ERRORS,
+  HELP_USED,
   ENROLLED,
   INLINE_DROPOFF,
   REPO,
@@ -421,102 +428,230 @@ export default function Landing() {
                 Inline help won. <span className="text-slate-400">The chat came close.</span>
               </>
             }
-            lead={`${ENROLLED.total} visitors enrolled. Inline help raised completion from ${control.completionPct}% to ${winner.completionPct}% and cut validation errors by ${Math.abs(winner.errorsChangePct!).toFixed(0)}%, clearing the 95% bar. The AI chat helped too, but stopped at ${chat.chanceToBeatControl}%.`}
+            lead={`${ENROLLED.total} visitors enrolled. Inline help raised completion from ${control.completionPct}% to ${winner.completionPct}% and cut validation errors by ${Math.abs(winner.errorsChangePct!).toFixed(0)}%, clearing the 95% bar. The AI chat helped too, but stopped at ${chat.chanceToBeatControl}%. Every chart below is drawn from Flagsmith’s results for experiment 3102.`}
           />
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.15fr] [&>*]:min-w-0">
-            {/* bar chart */}
-            <Reveal className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="font-semibold text-slate-900">Onboarding completion</h3>
-              <p className="text-xs text-slate-500">share of enrolled visitors who finished · Flagsmith</p>
-              <div className="mt-6 flex h-64 items-end justify-around gap-4 border-b border-slate-200 pb-0">
-                {ARMS.map((a, i) => {
-                  const color = a.key === "inline_help" ? "from-emerald-400 to-emerald-600" : a.key === "ai_chat" ? "from-fuchsia-300 to-fuchsia-500" : "from-slate-300 to-slate-400";
-                  return (
-                    <div key={a.key} className="flex h-full w-full max-w-28 flex-col items-center justify-end">
-                      <span className={"mb-2 text-xl font-bold tabular-nums " + (a.key === "inline_help" ? "text-emerald-600" : "text-slate-800")}>
+          {/* ---- scorecards (Flagsmith results header) ---- */}
+          <Reveal className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {[
+              { label: "Users enrolled", value: String(ENROLLED.total), sub: `${control.enrolled} · ${winner.enrolled} · ${chat.enrolled} per variant` },
+              { label: "Winning variation", value: "inline_help", sub: "primary metric: completion", mono: true, good: true },
+              { label: "Chance to be best", value: `${winner.chanceToBeatControl}%`, sub: "bar to ship: 95%", good: true },
+              { label: "Lift vs control", value: `+${winner.lift}%`, sub: `${control.completionPct}% → ${winner.completionPct}% completion`, good: true },
+            ].map((c) => (
+              <div key={c.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div className="text-xs font-medium text-slate-500">{c.label}</div>
+                <div className={"mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl " + (c.good ? "text-emerald-600" : "text-slate-900") + (c.mono ? " font-mono text-xl sm:text-2xl" : "")}>
+                  {c.value}
+                </div>
+                <div className="mt-1 text-xs text-slate-500">{c.sub}</div>
+              </div>
+            ))}
+          </Reveal>
+
+          {/* ---- analysis: primary metric ---- */}
+          <Reveal className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white">Primary</span>
+                <h3 className="font-semibold text-slate-900">Onboarding completion</h3>
+                <code className="hidden text-xs text-slate-500 sm:inline">onboarding_completed · occurrence ↑</code>
+              </div>
+              <ArmLegend />
+            </div>
+            <div className="grid gap-8 p-6 lg:grid-cols-[0.9fr_1.1fr] [&>*]:min-w-0">
+              <div>
+                <h4 className="text-sm font-semibold text-slate-800">Completion rate</h4>
+                <p className="text-xs text-slate-500">share of enrolled visitors who finished</p>
+                <div className="mt-5 flex h-52 items-end justify-around gap-4 border-b border-slate-200">
+                  {ARMS.map((a, i) => (
+                    <div key={a.key} className="flex h-full w-full max-w-24 flex-col items-center justify-end">
+                      <span className="mb-1.5 text-lg font-bold tabular-nums" style={{ color: a.key === "inline_help" ? "#059669" : "#1e293b" }}>
                         {a.completionPct.toFixed(1)}%
                       </span>
                       <span
-                        className={"bar-v w-full rounded-t-xl bg-gradient-to-t " + color}
-                        style={{ ["--v" as string]: `${((a.completionPct - 40) / 40) * 100}%`, ["--d" as string]: `${0.2 + i * 0.15}s` }}
+                        className="bar-v w-full rounded-t-lg"
+                        style={{
+                          background: `linear-gradient(to top, ${ARM_COLOR[a.key]}, ${ARM_COLOR[a.key]}99)`,
+                          ["--v" as string]: `${((a.completionPct - 40) / 40) * 100}%`,
+                          ["--d" as string]: `${0.2 + i * 0.15}s`,
+                        }}
                       />
                     </div>
-                  );
-                })}
+                  ))}
+                </div>
+                <div className="mt-2 flex justify-around gap-4 text-center text-[11px] text-slate-500">
+                  {ARMS.map((a) => (
+                    <div key={a.key} className="w-full max-w-24">
+                      <code className="font-semibold text-slate-700">{a.key}</code>
+                      <div>
+                        {a.completed}/{a.enrolled}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-2 text-[11px] text-slate-400">Axis starts at 40%.</p>
               </div>
-              <div className="mt-3 flex justify-around gap-4 text-center text-xs text-slate-600">
-                {ARMS.map((a) => (
-                  <div key={a.key} className="w-full max-w-28">
-                    <code className="font-semibold text-slate-800">{a.key}</code>
-                    <div>{a.completed}/{a.enrolled}</div>
+              <div>
+                <h4 className="text-sm font-semibold text-slate-800">Lift vs control, with 95% credible interval</h4>
+                <p className="text-xs text-slate-500">dot = most likely lift · bar = where the true lift probably lies</p>
+                <div className="mt-4">
+                  <CiPlot
+                    id="ci-completion"
+                    better="higher"
+                    domain={[-10, 30]}
+                    ticks={[-10, 0, 10, 20, 30]}
+                    rows={[
+                      { key: "control", lift: null },
+                      { key: "ai_chat", lift: chat.lift!, ci: chat.ci },
+                      { key: "inline_help", lift: winner.lift!, ci: winner.ci },
+                    ]}
+                  />
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                  Both intervals still touch zero on the left, which is why Flagsmith reports a <b>probability</b> of winning rather than
+                  a certainty: {winner.chanceToBeatControl}% for inline help, {chat.chanceToBeatControl}% for chat.
+                </p>
+              </div>
+            </div>
+            <div className="border-t border-slate-100">
+              <ResultsTable />
+            </div>
+          </Reveal>
+
+          {/* ---- over time ---- */}
+          <div className="mt-5 grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
+            {[
+              { id: "conv", title: "Conversions over time", sub: "cumulative visitors who completed onboarding", series: CONVERTED_OVER_TIME, yMax: 160, yTicks: [0, 40, 80, 120, 160] },
+              { id: "enrol", title: "Enrolment over time", sub: "cumulative visitors exposed to each variant", series: ENROLLED_OVER_TIME, yMax: 220, yTicks: [0, 55, 110, 165, 220] },
+            ].map((c, i) => (
+              <Reveal key={c.id} delay={i * 100} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-semibold text-slate-900">{c.title}</h3>
+                    <p className="text-xs text-slate-500">{c.sub} · UTC, 29–30 Nov</p>
+                  </div>
+                  <ArmLegend />
+                </div>
+                <div className="mt-4">
+                  <OverTimeChart
+                    id={c.id}
+                    title={c.title}
+                    series={c.series}
+                    yMax={c.yMax}
+                    yTicks={c.yTicks}
+                    annotations={[
+                      { at: 0, label: "smoke + wave 1" },
+                      { at: 5, label: "waves 2 + 3" },
+                    ]}
+                  />
+                </div>
+                <p className="mt-1 text-xs text-slate-500">
+                  {c.id === "enrol"
+                    ? `Final split ${control.enrolled} / ${winner.enrolled} / ${chat.enrolled}: within a few visitors of the 34 / 33 / 33 target, no sample-ratio mismatch.`
+                    : "Traffic arrived in waves, so the lines step up when a wave lands. Inline help pulled ahead in the second batch."}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* ---- guardrail / secondary / diagnostic ---- */}
+          <div className="mt-5 grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
+            <Reveal className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900">Guardrail</span>
+                <h3 className="font-semibold text-slate-900">Validation errors</h3>
+                <code className="hidden text-xs text-slate-500 sm:inline">validation_error · count ↓</code>
+                <span className="ml-auto rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">held ✓</span>
+              </div>
+              <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+                {(["control", "inline_help", "ai_chat"] as const).map((k) => (
+                  <div key={k} className="min-w-0 rounded-xl bg-slate-50 px-3 py-3 sm:px-4">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                      <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: ARM_COLOR[k] }} />
+                      <code className="truncate">{k}</code>
+                    </div>
+                    <div className="mt-1 text-xl font-bold tabular-nums text-slate-900">
+                      {ERRORS.perVisitor[k].toFixed(2)}
+                      <span className="ml-1 hidden text-xs font-normal text-slate-500 sm:inline">/ visitor</span>
+                    </div>
+                    {k !== "control" && (
+                      <div className="text-xs font-semibold tabular-nums text-emerald-600">{ERRORS.lift[k].toFixed(1)}% vs control</div>
+                    )}
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-[11px] text-slate-400">Axis starts at 40% to make the differences readable.</p>
+              <div className="mt-5">
+                <CiPlot
+                  id="ci-errors"
+                  better="lower"
+                  domain={[-60, 20]}
+                  ticks={[-60, -40, -20, 0, 20]}
+                  rows={[
+                    { key: "control", lift: null },
+                    { key: "ai_chat", lift: ERRORS.lift.ai_chat, ci: ERRORS.ci.ai_chat },
+                    { key: "inline_help", lift: ERRORS.lift.inline_help, ci: ERRORS.ci.inline_help },
+                  ]}
+                />
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                Both help variants cut errors, each with at least a {Math.min(ERRORS.chanceBetter.inline_help, ERRORS.chanceBetter.ai_chat)}% probability. The guardrail
+                held, so the completion win is allowed to ship.
+              </p>
             </Reveal>
 
-            <div className="flex flex-col gap-5">
-            {/* numbers */}
-            <Reveal delay={120} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[480px] text-left text-sm">
-                  <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                    <tr>
-                      <th className="px-5 py-3 font-medium">vs control</th>
-                      <th className="px-5 py-3 font-medium">Lift</th>
-                      <th className="px-5 py-3 font-medium">Chance to win</th>
-                      <th className="px-5 py-3 font-medium">95% credible interval</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {[winner, chat].map((a) => (
-                      <tr key={a.key}>
-                        <td className="px-5 py-4">
-                          <code className="font-semibold text-slate-900">{a.key}</code>
-                        </td>
-                        <td className="px-5 py-4 font-semibold tabular-nums text-emerald-600">+{a.lift}%</td>
-                        <td className="px-5 py-4">
-                          <div className="flex items-center gap-2">
-                            <span className="relative h-2 w-24 rounded-full bg-slate-100">
-                              <span
-                                className={"bar-h absolute inset-y-0 left-0 rounded-full " + (a.chanceToBeatControl! >= 95 ? "bg-emerald-500" : "bg-slate-400")}
-                                style={{ ["--v" as string]: `${a.chanceToBeatControl}%` }}
-                              />
-                            </span>
-                            <span className={"tabular-nums font-semibold " + (a.chanceToBeatControl! >= 95 ? "text-emerald-600" : "text-slate-600")}>
-                              {a.chanceToBeatControl}%
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-5 py-4 tabular-nums text-slate-600">
-                          [{a.ci![0]}%, +{a.ci![1]}%]
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <Reveal delay={100} className="flex flex-col gap-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-700">Secondary</span>
+                  <h3 className="font-semibold text-slate-900">Time to finish</h3>
+                </div>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {ARMS.map((a) => {
+                    const s = DURATION.sumSeconds[a.key] / a.completed;
+                    return (
+                      <li key={a.key} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2">
+                        <code className="text-slate-700">{a.key}</code>
+                        <span className="relative h-2 rounded-full bg-slate-100">
+                          <span className="bar-h absolute inset-y-0 left-0 rounded-full" style={{ background: ARM_COLOR[a.key], ["--v" as string]: `${(s / 110) * 100}%` }} />
+                        </span>
+                        <span className="text-right tabular-nums text-slate-800">{s.toFixed(0)}s</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                  Mean per <b>finisher</b>: inline help costs about{" "}
+                  {((DURATION.sumSeconds.inline_help / winner.completed / (DURATION.sumSeconds.control / control.completed) - 1) * 100).toFixed(0)}% more time. Flagsmith’s
+                  per-visitor mean shows +{DURATION.flagsmithLift.inline_help}%, because non-finishers count as zero and inline help had more
+                  finishers.
+                </p>
               </div>
-              <div className="grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 text-sm">
-                <div className="p-5">
-                  <div className="text-xs uppercase tracking-wider text-slate-500">Errors / visitor</div>
-                  <div className="mt-1 tabular-nums text-slate-800">
-                    {control.errorsPerVisitor} → <b className="text-emerald-600">{winner.errorsPerVisitor}</b>
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-700">Diagnostic</span>
+                  <h3 className="font-semibold text-slate-900">Help used</h3>
+                </div>
+                <div className="mt-3 flex items-end gap-6">
+                  <div>
+                    <div className="text-2xl font-bold tabular-nums" style={{ color: ARM_COLOR.inline_help }}>{HELP_USED.inline_help}</div>
+                    <code className="text-xs text-slate-500">inline_help</code>
                   </div>
-                  <div className="text-xs text-slate-500">guardrail held ✓</div>
+                  <div>
+                    <div className="text-2xl font-bold tabular-nums" style={{ color: ARM_COLOR.ai_chat }}>{HELP_USED.ai_chat}</div>
+                    <code className="text-xs text-slate-500">ai_chat</code>
+                  </div>
                 </div>
-                <div className="p-5">
-                  <div className="text-xs uppercase tracking-wider text-slate-500">Time to finish</div>
-                  <div className="mt-1 tabular-nums text-amber-600">+{winner.timeChangePct}%</div>
-                  <div className="text-xs text-slate-500">reading help takes time</div>
-                </div>
-                <div className="p-5">
-                  <div className="text-xs uppercase tracking-wider text-slate-500">Help opened</div>
-                  <div className="mt-1 tabular-nums text-slate-800">156 vs 92</div>
-                  <div className="text-xs text-slate-500">inline vs chat events</div>
-                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                  Help that’s already on the page got used {(HELP_USED.inline_help / HELP_USED.ai_chat).toFixed(1)}× as often as help you have to
+                  open and type into.
+                </p>
               </div>
             </Reveal>
+          </div>
+
+          {/* ---- decision ---- */}
+          <div className="mt-5 grid gap-5 md:grid-cols-[1.4fr_1fr]">
             <Reveal className="flex gap-4 rounded-2xl bg-emerald-600 p-6 text-white shadow-lg shadow-emerald-600/20">
               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/15">
                 <Icon d={ICONS.flag} />
@@ -524,15 +659,12 @@ export default function Landing() {
               <div>
                 <h3 className="text-lg font-semibold">Decision: ship inline_help</h3>
                 <p className="mt-1 text-sm leading-relaxed text-emerald-50">
-                  It passes both parts of the rule: {winner.chanceToBeatControl}% chance to beat control, and fewer errors. It rolls out to
-                  everyone through the same flag. Visible help beat help you have to ask for.
+                  It passes both parts of the rule: {winner.chanceToBeatControl}% chance to beat control on completion, and fewer validation
+                  errors. It rolls out to everyone through the same flag. Visible help beat help you have to ask for.
                 </p>
               </div>
             </Reveal>
-            </div>
-          </div>
-
-            <Reveal className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950">
+            <Reveal delay={100} className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950">
               <h3 className="font-semibold">Read this honestly</h3>
               <p className="mt-1">
                 {ENROLLED.simulated} of {ENROLLED.total} visitors were simulated: Flagsmith assigned their variants and received real events,
@@ -540,9 +672,17 @@ export default function Landing() {
                 <a href={`${REPO}/blob/main/web/scripts/behavior-model.ts`} className="font-medium underline">
                   documented model
                 </a>
-                . The win is just over the bar. Next step: rerun on real traffic.
+                . The win is just over the bar, and results were checked while traffic arrived. Next step: rerun on real traffic.
               </p>
             </Reveal>
+          </div>
+          <p className="mt-4 text-xs text-slate-500">
+            Source: Flagsmith Experimentation, experiment 3102, results as of {RESULTS_AS_OF}.{" "}
+            <a href={`${REPO}/tree/main/docs/screenshots`} className="underline">
+              See the original Flagsmith screenshots
+            </a>
+            .
+          </p>
         </div>
       </section>
 
